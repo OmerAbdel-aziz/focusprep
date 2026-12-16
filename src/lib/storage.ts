@@ -113,6 +113,10 @@ function normalizeSettings(raw: unknown): Settings {
       1,
       60,
     ),
+    fullscreenTimerOnStart: asBoolean(
+      raw.fullscreenTimerOnStart,
+      fallback.fullscreenTimerOnStart,
+    ),
   };
 }
 

@@ -102,6 +102,7 @@ export interface Settings {
   defaultPresetId: PresetId;
   customWorkMin: number;
   customBreakMin: number;
+  fullscreenTimerOnStart: boolean;
 }
 
 export interface ActiveFocus {

@@ -22,6 +22,7 @@ export function defaultSettings(): Settings {
     defaultPresetId: "25_5",
     customWorkMin: 40,
     customBreakMin: 8,
+    fullscreenTimerOnStart: true,
   };
 }
 

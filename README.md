@@ -11,11 +11,12 @@ Every focus block is attached to a type-aware item (course module, coding drill,
 - **Two focus slots, hard limit.** Only one technical and one non-technical pillar can hold a slot. Swap at any time without losing minutes, checkmarks, or review flags.
 - **Type-aware items.** Courses have modules and resources; drills have difficulty, pattern, source, and a Needs Review flag; system design topics track diagrams, mocks, and tradeoffs; behavioral items have STAR prompts and outlines; projects have milestones, acceptance criteria, and demo readiness.
 - **A Pomodoro dock.** 25/5, 50/10, or custom presets. Start, pause, finish early, and log the actual elapsed minutes. Active sessions survive a refresh because `startedAt` and the running segment are persisted.
+- **Full-screen timer.** On by default: starting a block or break opens an edge-to-edge timer with a huge countdown, pause/resume, finish & log, post-session confidence, and break/new-block prompts. `Esc` leaves full screen while the clock keeps running. Turn it off in **Settings → Focus defaults**, or open it manually from the expand button in the dock.
 - **Post-session confidence.** Mark a block Solid or Needs Review; a Needs Review tag on a drill sets the item's review flag.
 - **Roadmap.** Four stages from Foundations to Capstone, each pillar's hours and completion, and one-click swapping into the active slots.
 - **Balance analytics.** Technical vs. non-technical time, lane completion, hours by pillar, a weekly rhythm strip, pacing nudges against a deadline, and recent blocks.
 - **Local-first data.** Everything lives in `localStorage`; JSON export/import and a template reset live in Settings. Theme and view also persist.
-- **Keyboard support.** `Space` starts/pauses, `1` / `2` jump to the focus slots, `Esc` closes dialogs.
+- **Keyboard support.** `Space` starts/pauses, `1` / `2` jump to the focus slots, `Esc` closes dialogs or leaves the full-screen timer.
 
 The starter template is the "Systems & Autonomy Prep" roadmap from the PRD: C fundamentals, memory management, C++ data structures, LeetCode drills, C++ practicals, system design, behavioral rounds, and a capstone. The default deadline is set 21 days after first launch; change it in Settings.
 

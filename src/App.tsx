@@ -7,10 +7,11 @@ import { PomodoroDock } from "./components/PomodoroDock";
 import { SwapPillarModal } from "./components/SwapPillarModal";
 import { AddPillarModal } from "./components/AddPillarModal";
 import { SettingsDrawer } from "./components/SettingsDrawer";
+import { FocusModeOverlay } from "./components/FocusModeOverlay";
 import { Toasts } from "./components/Toasts";
 
 export default function App() {
-  const { view, toggleTimer } = useStore();
+  const { view, toggleTimer, focusMode } = useStore();
   const [swapOpen, setSwapOpen] = useState(false);
   const [addPillarOpen, setAddPillarOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -95,6 +96,7 @@ export default function App() {
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
       />
+      {focusMode ? <FocusModeOverlay /> : null}
       <Toasts />
     </div>
   );

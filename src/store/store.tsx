@@ -495,6 +495,9 @@ interface StoreValue {
   phaseMinutes: number;
   selectedItem: PillarItem | null;
   selectedPillar: Pillar | null;
+  focusMode: boolean;
+  openFocusMode: () => void;
+  closeFocusMode: () => void;
   toasts: Toast[];
   notify: (message: string, tone?: ToastTone) => void;
   dismissToast: (id: string) => void;
@@ -531,6 +534,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   });
   const [now, setNow] = useState(() => Date.now());
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [focusMode, setFocusMode] = useState(false);
   const finishingRef = useRef(false);
   const loggedKeyRef = useRef<string | null>(null);
 
@@ -587,6 +591,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const dismissToast = useCallback((id: string) => {
     setToasts((current) => current.filter((toast) => toast.id !== id));
   }, []);
+
+  const openFocusMode = useCallback(() => setFocusMode(true), []);
+  const closeFocusMode = useCallback(() => setFocusMode(false), []);
 
   const setView = useCallback((next: View) => {
     setViewState(next);
@@ -862,6 +869,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
     const meta = presetMeta(timer.presetId, state.settings);
     finishingRef.current = false;
+    if (state.settings.fullscreenTimerOnStart) setFocusMode(true);
     timerDispatch({
       type: "START",
       at: Date.now(),
@@ -961,12 +969,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const startBreak = useCallback(() => {
     if (timer.status !== "complete" || timer.phase !== "work") return;
+    if (state.settings.fullscreenTimerOnStart) setFocusMode(true);
     timerDispatch({
       type: "START_BREAK",
       at: Date.now(),
       breakMinutes: timer.breakMinutes,
     });
-  }, [timer.breakMinutes, timer.phase, timer.status]);
+  }, [
+    state.settings.fullscreenTimerOnStart,
+    timer.breakMinutes,
+    timer.phase,
+    timer.status,
+  ]);
 
   const dismissTimer = useCallback(() => {
     finishingRef.current = false;
@@ -975,6 +989,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const resetWorkspace = useCallback(() => {
     const fresh = makeSeed();
+    setFocusMode(false);
     appDispatch({ type: "LOAD_STATE", state: fresh });
     finishingRef.current = false;
     loggedKeyRef.current = null;
@@ -984,6 +999,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const importWorkspace = useCallback(
     (imported: AppState) => {
+      setFocusMode(false);
       appDispatch({ type: "LOAD_STATE", state: imported });
       finishingRef.current = false;
       loggedKeyRef.current = null;
@@ -1005,6 +1021,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     phaseMinutes,
     selectedItem,
     selectedPillar,
+    focusMode,
+    openFocusMode,
+    closeFocusMode,
     toasts,
     notify,
     dismissToast,

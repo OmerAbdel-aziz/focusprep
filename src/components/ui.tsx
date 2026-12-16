@@ -16,7 +16,7 @@ type ButtonVariant =
   | "ghost"
   | "danger"
   | "dangerGhost";
-type ButtonSize = "sm" | "md" | "icon" | "iconSm";
+type ButtonSize = "sm" | "md" | "lg" | "icon" | "iconSm";
 
 const buttonBase =
   "inline-flex select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-lg font-medium transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50";
@@ -36,6 +36,7 @@ const buttonVariants: Record<ButtonVariant, string> = {
 const buttonSizes: Record<ButtonSize, string> = {
   sm: "h-8 px-2.5 text-[12px]",
   md: "h-9 px-3.5 text-[13px]",
+  lg: "h-12 px-5 text-[14px]",
   icon: "size-9",
   iconSm: "size-8",
 };

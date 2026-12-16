@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   Coffee,
   Flag,
+  Maximize2,
   Pause,
   Play,
   SkipForward,
@@ -40,6 +41,7 @@ export function PomodoroDock() {
     startBreak,
     dismissTimer,
     setConfidence,
+    openFocusMode,
   } = useStore();
 
   const completionSession = timer.lastSessionId
@@ -250,6 +252,16 @@ export function PomodoroDock() {
                 {finishLabel}
               </Button>
             ) : null}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={openFocusMode}
+              aria-label="Open full-screen timer"
+              title="Open full-screen timer"
+              className="shrink-0 text-faint hover:text-ink"
+            >
+              <Maximize2 size={16} />
+            </Button>
           </div>
         </div>
 
@@ -257,7 +269,9 @@ export function PomodoroDock() {
           <div>
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <span className="text-[11px] text-faint">Preset</span>
-              <Kbd className="hidden xl:inline-flex">Space</Kbd>
+              <span className="hidden xl:inline-flex">
+                <Kbd>Space</Kbd>
+              </span>
             </div>
             <Segmented
               ariaLabel="Timer preset"
@@ -302,15 +316,27 @@ export function PomodoroDock() {
               {selectedItem?.title ?? "Pick an item to start"}
             </div>
           </div>
-          <div className="shrink-0 text-right">
-            <div
-              role="timer"
-              aria-label={`${stateLabel}, ${clock}`}
-              className="font-mono text-[24px] leading-none tabular-nums tracking-[-0.02em] text-ink"
-            >
-              {clock}
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="text-right">
+              <div
+                role="timer"
+                aria-label={`${stateLabel}, ${clock}`}
+                className="font-mono text-[24px] leading-none tabular-nums tracking-[-0.02em] text-ink"
+              >
+                {clock}
+              </div>
+              <div className="mt-1 text-[11px] text-faint">{stateLabel}</div>
             </div>
-            <div className="mt-1 text-[11px] text-faint">{stateLabel}</div>
+            <Button
+              variant="secondary"
+              size="icon"
+              onClick={openFocusMode}
+              aria-label="Open full-screen timer"
+              title="Open full-screen timer"
+              className="shrink-0"
+            >
+              <Maximize2 size={15} />
+            </Button>
           </div>
         </div>
 

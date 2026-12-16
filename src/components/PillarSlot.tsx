@@ -106,9 +106,9 @@ export function PillarSlot({
               <span className="whitespace-nowrap text-[11.5px] font-medium text-muted">
                 {laneLabel(lane)} focus
               </span>
-              <Kbd className="ml-0.5 hidden sm:inline-flex">
-                {lane === "technical" ? "1" : "2"}
-              </Kbd>
+              <span className="ml-0.5 hidden sm:inline-flex">
+                <Kbd>{lane === "technical" ? "1" : "2"}</Kbd>
+              </span>
             </div>
             <span className="truncate text-[11px] text-faint">
               Stage {pillar.stage} · {stageName(pillar.stage)}

@@ -179,7 +179,7 @@ export function SettingsDrawer({
             Focus defaults
           </h3>
           <p className="mt-0.5 text-[11px] leading-4 text-faint">
-            What the dock starts with after a reload.
+            The dock preset and how the timer opens.
           </p>
           <div className="mt-3">
             <Field label="Default preset">
@@ -225,6 +225,25 @@ export function SettingsDrawer({
               </Field>
             </div>
           ) : null}
+
+          <div className="mt-4 flex items-start justify-between gap-4 border-t border-line/60 pt-3.5">
+            <div className="min-w-0">
+              <div className="text-[12px] font-medium text-ink">
+                Full-screen timer on start
+              </div>
+              <p className="mt-0.5 text-[11px] leading-4 text-faint">
+                Open the timer edge to edge when a focus block or break
+                starts. Esc leaves full screen without stopping the clock.
+              </p>
+            </div>
+            <Toggle
+              checked={settings.fullscreenTimerOnStart}
+              onChange={(next) =>
+                updateSettings({ fullscreenTimerOnStart: next })
+              }
+              label="Full-screen timer on start"
+            />
+          </div>
         </section>
 
         <Divider className="border-t" />
